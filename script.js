@@ -16,7 +16,7 @@ $("#sound").onclick=()=>{muted=!muted;label();try{sessionStorage.setItem("muted"
 $("#menu").onclick=()=>$("#menu").setAttribute("aria-expanded",$("#links").classList.toggle("open"));
 $$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
 $$(".ig").forEach(a=>{a.href=INSTAGRAM;a.target="_blank";a.rel="noopener"});
-$("#journey").innerHTML=JOURNEY.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join("");
+$("#journey").innerHTML=JOURNEY.map(([t,y,p,d,g])=>`<li><h3>${t}</h3>${y?`<time>${y}</time>`:""}${p?`<h4>${p}</h4>`:""}<p>${d}</p>${g.map(x=>`<span>#${x}</span>`).join("")}</li>`).join("");
 $("#open").onclick=()=>$("#pop").showModal();
 $$("dialog").forEach(d=>{
   d.querySelector(".x").onclick=()=>d.close();
@@ -29,6 +29,7 @@ $("#copy").onclick=async()=>{
   catch(e){$("#status").textContent="Couldn't copy. Please select the address above."}
 };
 $$(".cats button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.cat==="social"){window.open(INSTAGRAM,"_blank","noopener");return}
   $("#gtitle").textContent=b.querySelector("b").textContent;
   const list=WORK.filter(w=>w.category===b.dataset.cat);
   $("#items").innerHTML=list.map(w=>{
